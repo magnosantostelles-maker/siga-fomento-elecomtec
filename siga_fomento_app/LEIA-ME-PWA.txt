@@ -1,0 +1,35 @@
+SIGA FOMENTO 5.8.0 – PACOTE PWA PARA IPHONE
+================================================
+
+O que há nesta versão:
+- Manifesto PWA e ícones para adicionar o SIGA à tela inicial do iPhone.
+- Meta tags Apple para modo aplicativo/tela cheia.
+- Service worker com cache apenas dos recursos estáticos essenciais.
+- Configuração inicial de deploy para Render (render.yaml).
+- Inicialização de produção via Gunicorn.
+
+IMPORTANTE SOBRE HOSPEDAGEM GRATUITA:
+Este pacote está preparado para publicação de teste no Render Free, mas NÃO está publicado e não possui URL pública ainda. A publicação exige uma conta do proprietário e conexão do código a um repositório Git (GitHub/GitLab/Bitbucket).
+O plano gratuito do Render desliga o serviço após 15 minutos sem acesso e o sistema de arquivos é temporário. O SQLite local pode ser perdido em reinicializações, deploys ou suspensão. Portanto, NÃO use o deploy gratuito como base oficial com dados importantes sem migrar o banco para armazenamento persistente/gerenciado e implementar autenticação antes de abrir ao público.
+Não compartilhe uma instância pública sem login. Esta versão não adiciona autenticação de usuários.
+Para produção segura: configurar login, SECRET_KEY forte, banco PostgreSQL persistente, backups e revisar rotinas de coleta automática. O plano gratuito do PostgreSQL do Render também expira após 30 dias.
+
+COMO PUBLICAR:
+1. Extraia o ZIP.
+2. Envie a pasta para um repositório privado no GitHub.
+3. Crie uma conta no Render e escolha New > Blueprint.
+4. Conecte o repositório e confirme o render.yaml.
+5. Após o deploy, use o endereço https://...onrender.com.
+
+COMO INSTALAR NO IPHONE:
+1. Abra o endereço HTTPS no Safari do iPhone.
+2. Toque em Compartilhar.
+3. Escolha "Adicionar à Tela de Início".
+4. Confirme "Adicionar".
+5. Abra o ícone SIGA FOMENTO na tela inicial.
+
+Acesso pelo WhatsApp:
+Depois de publicar, envie o endereço HTTPS para seus contatos pelo WhatsApp. O ZIP é o pacote técnico para guardar/transferir o projeto; o usuário final instala pelo link HTTPS, não pelo ZIP.
+
+Para executar localmente no Windows, use INICIAR_SIGA_FOMENTO.bat.
+Preserve a pasta data ao atualizar sua instalação local.

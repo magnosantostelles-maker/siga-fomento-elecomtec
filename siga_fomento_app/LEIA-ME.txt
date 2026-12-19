@@ -1,0 +1,143 @@
+SIGA FOMENTO v5.7.0 - CORRECAO DA PESQUISA DA HELENA\n\nA busca no campo da Helena agora transfere a consulta para a página Oportunidades, exibe a central de pesquisa e carrega os resultados no painel visível. A navegação pelo menu Oportunidades também carrega os resultados ao entrar. Foi corrigido o conflito de CSS que mantinha o painel oculto na tela inicial, mesmo após a Helena iniciar a busca.\n\nObservação: o campo principal da Helena pesquisa oportunidades já identificadas e armazenadas no SIGA. Para tirar dúvidas sobre regras de um edital específico, abra o cartão da oportunidade e use “Fale com o Edital”. A pesquisa automática dos portais é executada pelo coletor em segundo plano.\n\nSIGA FOMENTO v5.6.0 - CONFIGURACOES E TELA INICIAL\n\nA tela inicial agora abre diretamente com a Helena como assistente virtual. O painel de filtros e a central de oportunidades aparecem quando o usuário entra em Oportunidades. Foi adicionada a área Configurações, com tema Claro, Escuro ou Seguir dispositivo e seleção de idioma Português, Inglês ou Espanhol. As preferências ficam salvas neste navegador. A tradução nesta versão cobre menus e principais textos da área de configurações; os conteúdos dos editais permanecem no idioma original da fonte.\n\nPreserve a pasta data ao atualizar para manter a base de oportunidades.\n\nSIGA FOMENTO v5.4.0 - CONECTORES E NAVEGACAO\n\nMelhorias de coleta: extração de JSON-LD e dados embutidos em páginas de aplicações web; captura de links para PDFs e documentos; leitura de feeds RSS/Atom declarados pela fonte; tentativa de sitemap quando a página não expõe itens diretamente; expansão dos elementos de contexto dos links. A coleta continua respeitando acesso público e não contorna CAPTCHA, login ou bloqueios de segurança. Fontes com API pública própria podem exigir conector específico adicional.\n\nNavegação: o menu lateral agora troca a página/área por rota interna (?pagina=...), atualiza o histórico do navegador e não usa âncoras que fazem a tela descer. O botão Voltar do navegador também funciona.\n\nSIGA FOMENTO v5.3.0 - PESQUISA AUTOMATICA AO ABRIR\n\nAo abrir a tela inicial, o sistema inicia automaticamente a consulta de todas as fontes cadastradas. As consultas são executadas em paralelo (até 8 portais simultaneamente), sem exigir clique em "Pesquisar". A base existente aparece imediatamente e é atualizada quando a varredura termina. Uma nova consulta automática ocorre quando a última consulta tem mais de 20 minutos. A consulta manual continua disponível.\n\nATENÇÃO: portais que bloqueiam robôs, exigem login, JavaScript ou API podem continuar exibindo AVISO/ERRO. O sistema consulta todos os endereços cadastrados, mas não pode garantir extração em 100% deles.\n\nSIGA FOMENTO ELECOMTEC - VERSAO 5.2.0
+
+Nova interface com a Helena, assistente virtual de fomento, inspirada na foto de referência aprovada pelo usuário. A pesquisa e as rotinas anteriores foram preservadas.
+
+Instalação: faça backup da pasta data, extraia esta versão e execute INICIAR_SIGA_FOMENTO.bat.
+
+A busca principal da Helena encaminha o texto para a pesquisa de oportunidades existente. Para perguntas sobre as regras de um edital específico, abra a oportunidade e use Fale com o Edital.
+
+SIGA FOMENTO – ELECOMTEC ENGENHARIA
+Versão 5.1.0 | 19/12/2026
+
+O QUE HÁ NESTA VERSÃO
+- Busca ampla: por padrão, mostra todos os registros que já estão no banco, sem exigir filtros.
+- Filtros combináveis por modalidade, tipo, público-alvo, região, tema, porte, estado, abrangência, contrapartida, cooperação, ICT, participação, maturidade e finalidade.
+- Filtro por faixa de valor quando o valor estiver identificado no texto capturado.
+- Priorização visual de oportunidades não reembolsáveis e com inscrições abertas.
+- Busca ampla, sem restringir por setor de atuação da ELECOMTEC.
+- A listagem sem filtros não aplica limite artificial de 2.000 registros: apresenta todos os registros armazenados na base local.
+- Recolher/expandir painel de filtros.
+- Cadastro manual de oportunidades.
+- Favoritos e pipeline de acompanhamento com notas internas.
+- Diagnóstico por fonte com distinção entre consulta concluída, aviso (página acessível sem itens extraídos) e erro.
+- Conectores de coleta dedicados para a lista anual da FAPERJ, páginas de chamadas Finep e páginas de detalhes /e/chamada-publica/.
+- Fontes ampliadas: portal legado de chamadas Finep, oportunidades Finep, calendário FAPERJ, FAPEMIG, CNPq, CAPES, EMBRAPII, MCTI/PAP, FAPESP e CONFAP.
+- Exportação CSV da base completa.
+- Versão exibida junto à marca no cabeçalho.
+
+INSTALAÇÃO NO WINDOWS
+1. Instale Python 3.10 ou superior: https://www.python.org/downloads/windows/
+   Durante a instalação, marque “Add Python to PATH”.
+2. Extraia a pasta siga_fomento_app em um local permanente, por exemplo C:\SIGA_FOMENTO.
+3. Dê dois cliques em INICIAR_SIGA_FOMENTO.bat.
+4. O inicializador instalará as dependências e abrirá http://127.0.0.1:5055.
+5. Clique em “Atualizar fontes” para consultar os portais configurados.
+
+ATUALIZAÇÃO DE VERSÃO
+- Faça uma cópia de segurança da pasta data antes de atualizar.
+- Extraia os arquivos novos sobre a instalação anterior.
+- Preserve a pasta data: ela contém o banco SQLite com os registros, favoritos e notas.
+
+IMPORTANTE SOBRE A COBERTURA
+O programa consulta páginas públicas por leitura HTML (requests + BeautifulSoup), com tratamento dedicado para a lista anual da FAPERJ e páginas de chamadas da Finep. A Finep também disponibiliza uma área de oportunidades dinâmica e uma área legada de chamadas; quando o portal depende de JavaScript, API não pública, CAPTCHA, bloqueio ou mudança de estrutura, a coleta pode não extrair itens. A área “Saúde das fontes” distingue OK, AVISO (página acessível, mas nenhum item extraído) e ERRO. A cobertura não é integral nem garantida: a execução local precisa de acesso à internet e os resultados devem ser conferidos na página e no edital oficial.
+
+A classificação de modalidade, público, região, porte, estado, ICT, maturidade, finalidade e demais critérios é indicativa, baseada em palavras-chave. Não representa decisão de elegibilidade nem substitui a leitura do regulamento.
+
+DADOS E PRIVACIDADE
+- O banco é local: data\siga_fomento.db.
+- O servidor escuta apenas em 127.0.0.1 (este computador).
+- Para backup, copie a pasta data com o programa fechado.
+- Para uso em rede ou por vários colaboradores, será necessária implantação com autenticação, controle de acesso e banco centralizado.
+
+FONTES CONFIGURADAS
+FINEP (chamadas legadas, oportunidades e referência direta da chamada de reciclagem); FAPERJ (editais e calendário); FAPEMIG; CNPq; CAPES; EMBRAPII; MCTI/PAP; FAPESP; CONFAP.
+
+Desenvolvido by ELECOMTEC Engenharia
+Desenvolvedor: Magno Telles
+
+LIMITAÇÕES DOS FILTROS
+Os filtros que dependem de dados de elegibilidade (porte, faturamento, CNPJ, CNAE, contrapartida, cooperação, ICT e maturidade) são inferidos do texto público capturado. Quando o portal não publica ou a coleta não extrai a informação, o sistema não consegue confirmar o critério. A faixa de valor só retorna oportunidades cujo valor foi identificado no texto. Não há validação automática de CNPJ/CNAE nem análise jurídica de elegibilidade nesta versão.
+
+OBSERVAÇÃO SOBRE “TODAS AS OPORTUNIDADES”
+A tela sem filtros apresenta todos os registros que já estão armazenados no banco local. Para localizar novas oportunidades que ainda não estão na base, é necessário clicar em “Atualizar fontes”. A cobertura continua dependendo das páginas públicas monitoradas e de sua acessibilidade; esta versão não garante que todos os editais publicados na internet sejam capturados.
+
+
+VERSÃO 4.3.0 – PESQUISA E FONTES
+- Catálogo ampliado para as instituições e plataformas solicitadas.
+- Sugestões de termos e correção aproximada de digitação (ex.: agruindustria → agroindústria).
+- Clique em uma sugestão para executar a busca pelo termo sugerido.
+- As sugestões combinam vocabulário de temas e títulos já cadastrados.
+- A coleta continua sujeita a páginas dinâmicas, autenticação, bloqueios, mudanças de URL e disponibilidade dos portais.
+- Algumas fontes são bases de dados, benefícios fiscais ou mecanismos de parceria, não editais de inscrição; o sistema monitora a página de referência e não presume que haja edital aberto.
+- O indicador OK confirma apenas que houve resposta e extração de registros, não cobertura integral do portal.
+
+CATÁLOGO DE FONTES MONITORADAS NA VERSÃO 4.3.0
+EMBRAPII; BNDES; CNPq; CAPES; Sebrae; CONFAP; FAPERJ; FAPESP; FAPEMIG; FAPERGS; FAPESC; Fundação Araucária; FAPESB; FACEPE; Transferegov.br; MCTI/PAP; Mapa das OSCs/IPEA; Prosas; Prosperas (endereço pendente de validação); Bússola Social; ABCR; ANP; ANEEL; Lei do Bem; Lei de Informática; Programa MOVER; FINEP.
+
+IMPORTANTE SOBRE COBERTURA
+O catálogo cadastra as páginas oficiais/de referência conhecidas, mas nem todas têm uma API pública ou uma listagem HTML simples. Algumas páginas exigem JavaScript, login, navegação interna ou acesso a sistemas de submissão. O coletor desta versão ainda não implementa conectores de API autenticada nem automação de navegador para todos esses portais. Portanto, a lista de fontes não equivale a garantia de captura integral de tudo o que cada instituição publica. Confira o diagnóstico por fonte e abra o link oficial antes de tomar decisão.
+
+PESQUISA COM SUGESTÕES
+A caixa de pesquisa oferece correções e termos relacionados. Exemplo: “agruindustria” sugere “agroindústria”. Ao clicar em uma sugestão, a pesquisa é executada. A busca textual também ignora diferenças de acentuação (ex.: “agroindustria” encontra “agroindústria”). O vocabulário é ampliável e não substitui um mecanismo de busca semântico conectado à internet.
+
+ATUALIZAÇÕES DA VERSÃO 4.4.0
+
+1. Pesquisa aprimorada
+- Busca sem diferenciar maiúsculas/minúsculas ou acentos.
+- Tolerância a pequenos erros de digitação e aproximação de palavras.
+- Expansão semântica inicial por temas (agro, indústria, energia, reciclagem,
+  saúde, meio ambiente, inovação, educação, startups etc.).
+- Sugestões continuam clicáveis para executar a pesquisa pelo termo sugerido.
+- A busca prioriza correspondências exatas e no título antes de aproximações.
+
+2. Painel de atualização e Novidades
+- Faixa superior mostra última atualização das fontes, última consulta bem-sucedida
+  e total de oportunidades monitoradas.
+- Nova aba “Novidades / Últimas adicionadas”.
+- A aba ordena primeiro pela data de publicação extraída quando o texto da fonte
+  identifica explicitamente essa data. Quando não há data explícita, usa a primeira
+  identificação do registro pelo SIGA.
+- Cada oportunidade mostra a data de publicação (quando identificada) ou a data
+  em que foi identificada pelo SIGA, além da última consulta.
+- A primeira identificação é preservada entre consultas; atualização do registro
+  só muda quando conteúdo/título/situação capturados mudam.
+
+LIMITAÇÕES IMPORTANTES
+A busca não pode ser considerada perfeita nem garantir que todos os editais do país
+sejam encontrados. Portais podem usar JavaScript, APIs não públicas, CAPTCHA,
+paginação ou bloqueios. A data de publicação só é exibida como tal quando há um
+rótulo/data explícitos identificáveis no conteúdo capturado. Caso contrário, o SIGA
+mostra a data de primeira identificação, sem confundi-la com lançamento oficial.
+Sempre valide elegibilidade, prazo e condições no edital e na página oficial.
+
+
+VERSÃO 5.0.0 – FALE COM O EDITAL
+- Cada oportunidade abre primeiro uma pré-tela de análise, sem mandar o usuário diretamente para o PDF.
+- A pré-tela oferece perguntas em linguagem simples: Simples Nacional, quem pode participar, contrapartida, prazo e documentos.
+- O SIGA acessa a página oficial cadastrada, tenta localizar o PDF do edital e extrai o texto para pesquisa.
+- As respostas exibem trechos de evidência e, quando o documento é PDF com texto extraível, o número da página.
+- O texto extraído fica em cache no banco local para acelerar perguntas seguintes.
+- A análise é conservadora: se não localizar regra suficiente, informa que não conseguiu confirmar; não transforma ausência de informação em autorização.
+- Dependência adicional: PyMuPDF, instalada automaticamente pelo arquivo INICIAR_SIGA_FOMENTO.bat via requirements.txt.
+
+LIMITAÇÕES DO FALE COM O EDITAL
+Esta versão implementa leitura documental e recuperação de trechos com respostas orientativas locais; não utiliza um modelo de IA generativa nem substitui análise jurídica. PDFs digitalizados como imagem, documentos protegidos, anexos em outros domínios, páginas que exigem autenticação ou portais com bloqueios podem não ser processados. OCR não está incluído. Em documentos com retificações, o usuário deve verificar a versão vigente no portal da instituição. A página oficial continua disponível na pré-tela para conferência.
+
+
+RESPOSTAS COM IA GENERATIVA (OPCIONAL)
+Para transformar a leitura por evidências em respostas conversacionais mais naturais, o SIGA pode usar a API da OpenAI. É necessário ter uma chave própria da API e configurar a variável de ambiente OPENAI_API_KEY no Windows (por exemplo, no Prompt de Comando: setx OPENAI_API_KEY "SUA_CHAVE"). Feche e abra novamente o SIGA após configurar. O modelo padrão é gpt-6-luna; pode ser alterado pela variável SIGA_AI_MODEL. O uso da API é cobrado separadamente pela OpenAI e depende da conta/chave configurada.
+Quando a chave não estiver configurada, o sistema continua funcionando em modo local: localiza trechos do documento e apresenta uma resposta orientativa baseada nesses trechos, sem geração por IA. Quando a chave estiver configurada, o texto do edital e a pergunta serão enviados à API da OpenAI para gerar a resposta; não envie documentos confidenciais sem autorização.
+
+
+VERSÃO 5.1.0 – CORREÇÕES DE PORTAIS E ATUALIZAÇÃO AUTOMÁTICA
+- Corrigido o endereço do Programa MOVER conforme a rota atual do MDIC.
+- Corrigida a página de editais da CAPES para a rota oficial atual.
+- Substituída a antiga rota do CNPq que falhava no handshake SSL pela busca oficial de chamadas abertas do gov.br.
+- Transferegov passa a consultar a página oficial de dados abertos e o novo portal de APIs como rota alternativa. A nova plataforma oferece APIs públicas para módulos de Gestão de Parcerias, Transferências Especiais e Discricionárias e Legais; isso não significa que todas as oportunidades sejam editais para empresas.
+- Criadas rotas alternativas para FACEPE e páginas MCTI quando a rota primária falha. Portais que bloqueiam robôs (HTTP 403), exigem JavaScript ou autenticação ainda podem apresentar aviso/erro.
+- Respostas HTML e APIs locais recebem cabeçalhos no-cache/no-store para reduzir a abertura de páginas antigas.
+- O navegador verifica a versão do servidor a cada 30 segundos e recarrega a tela se detectar uma versão diferente.
+- O inicializador encerra o processo que estiver escutando a porta 5055 antes de iniciar o SIGA, evitando que uma instância antiga permaneça atendendo no endereço local. Use o arquivo INICIAR_SIGA_FOMENTO.bat para iniciar/atualizar o programa.
+
+ATENÇÃO SOBRE A ATUALIZAÇÃO
+Para instalar esta versão, feche a janela preta do SIGA, extraia a nova pasta sobre a instalação anterior e preserve a pasta data. Depois execute INICIAR_SIGA_FOMENTO.bat. O inicializador agora encerra a instância antiga na porta 5055 antes de abrir a nova versão. Se o navegador permanecer aberto durante a atualização, ele deverá recarregar automaticamente ao detectar a nova versão; caso contrário, abra novamente o endereço local.

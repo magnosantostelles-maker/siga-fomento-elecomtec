@@ -1,0 +1,1 @@
+web: gunicorn --chdir siga_fomento_app app:app --workers 1 --threads 4 --timeout 120\n
