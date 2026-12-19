@@ -3,4 +3,4 @@ requests>=2.31,<3
 beautifulsoup4>=4.12,<5
 
 PyMuPDF>=1.24,<2.4
-\ngunicorn>=22,<24\n
+gunicorn>=22,<24
